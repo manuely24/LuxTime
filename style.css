@@ -1,0 +1,546 @@
+/* ===================================================
+   VARIABLES GLOBALES Y RESETEO
+   =================================================== */
+:root {
+  --gold: #d4af37;
+  --bg-dark: #0f1016;
+  --card-bg: #1a1c23;
+  --text-muted: #a0a5b5;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===================================================
+   NAVEGACIÓN (HEADER STICKY)
+   =================================================== */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 5%;
+  background: rgba(15, 16, 22, 0.95);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--gold);
+  text-decoration: none;
+  letter-spacing: 4px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--gold);
+}
+
+.cart-trigger {
+  background: var(--gold);
+  color: #000;
+  padding: 8px 16px;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ===================================================
+   HERO SECTION CON VIDEO DE FONDO
+   =================================================== */
+.hero {
+  position: relative;
+  height: 380px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+}
+
+.youtube-background {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 100vh;
+  min-width: 177.77vh;
+  min-height: 56.25vw;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.25;
+}
+
+.youtube-background iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(15, 16, 22, 0.3) 0%, rgba(15, 16, 22, 0.95) 85%);
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 800px;
+  padding: 0 20px;
+}
+
+.hero-content h1 {
+  font-size: 2.8rem;
+  color: var(--gold);
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+}
+
+.hero-content p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+/* ===================================================
+   CONTENIDO PRINCIPAL Y GRID DEL CATÁLOGO
+   =================================================== */
+main {
+  flex: 1;
+  padding: 40px 5%;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-header h2 {
+  font-size: 2rem;
+  color: var(--gold);
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.section-header p {
+  color: var(--text-muted);
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.product-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  border-radius: 15px;
+  padding: 25px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.product-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-5px);
+}
+
+.product-card h3 {
+  color: #fff;
+  margin: 15px 0 5px 0;
+}
+
+.brand-tag {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+}
+
+.price {
+  color: var(--gold);
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+}
+
+.btn-detail {
+  display: inline-block;
+  padding: 10px 20px;
+  background: var(--gold);
+  color: #000;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: transform 0.2s, background 0.2s;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+}
+
+.btn-detail:hover {
+  transform: translateY(-2px);
+  background: #f1c40f;
+}
+
+/* ===================================================
+   EFECTOS ELEMENTALES Y ANIMACIÓN SPRITE (RELOJES)
+   =================================================== */
+
+/* Animación Base Idle (Flotación / Balanceo Chibi) */
+@keyframes spriteIdle {
+  0% { transform: translateY(0px) rotate(0deg) scale(1); }
+  25% { transform: translateY(-8px) rotate(-2deg) scale(1.02); }
+  50% { transform: translateY(-15px) rotate(0deg) scale(1); }
+  75% { transform: translateY(-6px) rotate(2deg) scale(0.98); }
+  100% { transform: translateY(0px) rotate(0deg) scale(1); }
+}
+
+/* --- EFECTO FUEGO --- */
+.effect-fire {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.effect-fire::before {
+  content: '';
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(255,80,0,0.8) 0%, rgba(212,175,55,0.3) 50%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(15px);
+  animation: firePulse 1.5s ease-in-out infinite alternate;
+}
+
+.effect-fire img {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  position: relative;
+  z-index: 1;
+  animation: spriteIdle 3s ease-in-out infinite, fireGlow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes firePulse {
+  0% { transform: scale(0.85); opacity: 0.5; }
+  100% { transform: scale(1.2); opacity: 0.9; }
+}
+
+@keyframes fireGlow {
+  0% { filter: drop-shadow(0 0 8px rgba(255, 80, 0, 0.6)); }
+  100% { filter: drop-shadow(0 0 25px rgba(255, 30, 0, 0.9)) drop-shadow(0 0 35px rgba(255, 200, 0, 0.7)); }
+}
+
+/* --- EFECTO AGUA --- */
+.effect-water {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.effect-water::before,
+.effect-water::after {
+  content: '';
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border: 2px solid rgba(0, 180, 255, 0.7);
+  border-radius: 50%;
+  animation: waterRipple 2.8s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+}
+
+.effect-water::after {
+  animation-delay: 1.4s;
+}
+
+.effect-water img {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  position: relative;
+  z-index: 1;
+  animation: spriteIdle 4s ease-in-out infinite, waterGlow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes waterRipple {
+  0% { transform: scale(0.6); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+@keyframes waterGlow {
+  0% { filter: drop-shadow(0 0 10px rgba(0, 150, 255, 0.5)); }
+  100% { filter: drop-shadow(0 0 25px rgba(0, 230, 255, 0.9)); }
+}
+
+/* --- EFECTO VIENTO --- */
+.effect-wind {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.effect-wind::before {
+  content: '';
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  border-top-color: var(--gold);
+  animation: windSpin 2.2s linear infinite;
+}
+
+.effect-wind img {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  position: relative;
+  z-index: 1;
+  animation: spriteIdle 3.2s ease-in-out infinite, windGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes windSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes windGlow {
+  0% { filter: drop-shadow(-5px 0 10px rgba(255, 255, 255, 0.3)); }
+  100% { filter: drop-shadow(8px 0 20px rgba(212, 175, 55, 0.8)); }
+}
+
+/* ===================================================
+   UBICACIÓN Y MAPA (SAN GIL)
+   =================================================== */
+.location-container {
+  max-width: 1200px;
+  margin: 60px auto 0 auto;
+  background: var(--card-bg);
+  border: 1px solid rgba(212, 175, 55, 0.2);
+  border-radius: 15px;
+  padding: 30px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.location-details h3 {
+  color: var(--gold);
+  font-size: 1.6rem;
+  margin-bottom: 15px;
+}
+
+.location-details p {
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.map-frame {
+  width: 100%;
+  height: 280px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+/* ===================================================
+   SECCIÓN FORMULARIO DE CONTACTO
+   =================================================== */
+.contact-container {
+  max-width: 600px;
+  margin: 60px auto 0 auto;
+  background: var(--card-bg);
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  border-radius: 15px;
+  padding: 30px;
+}
+
+.contact-container h3 {
+  color: var(--gold);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* ===================================================
+   ZOOM EN VISTA EXTENDIDA DE PRODUCTO
+   =================================================== */
+.product-detail-img {
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.product-detail-img img {
+  width: 100%;
+  transition: transform 0.4s ease;
+}
+
+.product-detail-img:hover img {
+  transform: scale(1.15);
+}
+
+/* ===================================================
+   VALIDACIÓN DE FORMULARIOS (:valid / :invalid)
+   =================================================== */
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 5px;
+  color: #fff;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+input:not(:placeholder-shown):valid,
+textarea:not(:placeholder-shown):valid {
+  border-color: #25d366;
+}
+
+input:not(:placeholder-shown):invalid,
+textarea:not(:placeholder-shown):invalid {
+  border-color: #ff3860;
+}
+
+/* ===================================================
+   BOTÓN FLOTANTE WHATSAPP
+   =================================================== */
+.whatsapp-btn {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background-color: #25d366;
+  color: white;
+  border-radius: 50px;
+  padding: 12px 24px;
+  text-decoration: none;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 1000;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+.whatsapp-btn svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+/* ===================================================
+   FLEXBOX FOOTER
+   =================================================== */
+footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  background: #090a0d;
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+  gap: 15px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+/* ===================================================
+   MEDIA QUERIES (1200px, 900px, 600px)
+   =================================================== */
+@media (max-width: 1200px) {
+  .catalog-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .catalog-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .location-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .catalog-grid {
+    grid-template-columns: 1fr;
+  }
+  nav {
+    flex-direction: column;
+    gap: 15px;
+  }
+  .nav-links {
+    gap: 15px;
+  }
+}

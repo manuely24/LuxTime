@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUXTIME | Catálogo Oficial de Alta Relojería</title>
+  <style>
+    /* ===================================================
+       ESTILOS GLOBALES Y VARIABLES
+       =================================================== */
+    :root {
+      --gold: #d4af37;
+      --gold-bright: #fff0a6;
+      --bg-dark: #090a0f;
+      --card-bg: #14161e;
+      --text-muted: #8e95a5;
+      --fire-color: rgba(255, 75, 0, 0.85);
+      --water-color: rgba(0, 195, 255, 0.85);
+      --wind-color: rgba(212, 175, 55, 0.85);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* NAVEGACIÓN STICKY */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 5%;
+      background: rgba(9, 10, 15, 0.9);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      backdrop-filter: blur(15px);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 4px;
+      text-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold);
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    main {
+      flex: 1;
+      padding: 50px 5%;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .section-title {
+      color: var(--gold);
+      font-size: 2rem;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      margin-bottom: 40px;
+      text-align: center;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 2px;
+      background: var(--gold);
+      margin: 10px auto 0;
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 35px;
+      perspective: 1000px; /* Profundidad 3D */
+    }
+
+    /* TARJETAS 3D */
+    .product-card {
+      background: linear-gradient(145deg, #181a24, #0e1017);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: 20px;
+      padding: 30px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.4s, box-shadow 0.4s;
+      transform-style: preserve-3d;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-12px) rotateX(4deg) rotateY(-2deg);
+      border-color: rgba(212, 175, 55, 0.6);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(212, 175, 55, 0.15);
+    }
+
+    .brand-tag {
+      color: var(--gold);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-top: 20px;
+      font-weight: 600;
+    }
+
+    .product-card h3 {
+      color: #fff;
+      font-size: 1.25rem;
+      margin: 6px 0 10px 0;
+    }
+
+    .product-desc {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .btn-detail {
+      display: inline-block;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #d4af37, #aa820a);
+      color: #000;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    }
+
+    .btn-detail:hover {
+      transform: translateY(-2px) scale(1.03);
+      background: linear-gradient(135deg, #f1c40f, #d4af37);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+    }
+
+    /* ===================================================
+       ANIMACIONES Y EFECTOS ELEMENTALES AVANZADOS
+       =================================================== */
+
+    /* CONTENEDOR BASE DE LA IMAGEN CON REFLEJO DE ZAFIRO */
+    .watch-stage {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 50%;
+    }
+
+    /* Imagen con flotación 3D */
+    .watch-stage img {
+      width: 155px;
+      height: 155px;
+      object-fit: cover;
+      border-radius: 50%;
+      position: relative;
+      z-index: 2;
+      transition: transform 0.5s ease;
+      animation: float3D 4s ease-in-out infinite alternate;
+    }
+
+    .product-card:hover .watch-stage img {
+      transform: scale(1.1) translateZ(30px); /* El reloj sobresale en 3D */
+    }
+
+    /* Destello de luz sobre el reloj (Sapphire Glare) */
+    .watch-stage::after {
+      content: '';
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      right: 15px;
+      bottom: 15px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 50%, rgba(255,255,255,0.1) 100%);
+      z-index: 3;
+      pointer-events: none;
+      animation: sapphireGlare 6s ease-in-out infinite;
+    }
+
+    @keyframes float3D {
+      0% { transform: translateY(0px) rotate(0deg); }
+      100% { transform: translateY(-12px) rotate(2deg); }
+    }
+
+    @keyframes sapphireGlare {
+      0%, 100% { opacity: 0.3; transform: scale(0.98); }
+      50% { opacity: 0.8; transform: scale(1.02); }
+    }
+
+    /* ---------------------------------------------------
+       1. EFECTO FUEGO (SUPERNOVA & MAGMA AURA)
+       --------------------------------------------------- */
+    .effect-fire::before {
+      content: '';
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      background: radial-gradient(circle, var(--fire-color) 0%, rgba(255, 120, 0, 0.4) 40%, transparent 75%);
+      border-radius: 50%;
+      filter: blur(18px);
+      animation: firePulse 1.8s ease-in-out infinite alternate;
+    }
+
+    .effect-fire::after {
+      content: '';
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border: 2px dashed rgba(255, 80, 0, 0.6);
+      border-radius: 50%;
+      animation: fireSpin 12s linear infinite;
+    }
+
+    .effect-fire img {
+      filter: drop-shadow(0 0 15px rgba(255, 60, 0, 0.7));
+    }
+
+    @keyframes firePulse {
+      0% { transform: scale(0.85); opacity: 0.5; }
+      100% { transform: scale(1.25); opacity: 1; }
+    }
+
+    @keyframes fireSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* ---------------------------------------------------
+       2. EFECTO AGUA (HYDRO-PULSE & SONAR)
+       --------------------------------------------------- */
+    .effect-water .ring-pulse {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 2px solid var(--water-color);
+      animation: waterSonar 2.5s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+    }
+
+    .effect-water .ring-pulse:nth-child(2) {
+      animation-delay: 1.25s;
+    }
+
+    .effect-water::before {
+      content: '';
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, rgba(0, 210, 255, 0.5) 0%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(12px);
+    }
+
+    .effect-water img {
+      filter: drop-shadow(0 0 18px rgba(0, 180, 255, 0.8));
+    }
+
+    @keyframes waterSonar {
+      0% { transform: scale(0.6); opacity: 1; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+
+    /* ---------------------------------------------------
+       3. EFECTO VIENTO (CHRONO ORBIT & BEZEL)
+       --------------------------------------------------- */
+    .effect-wind::before {
+      content: '';
+      position: absolute;
+      width: 185px;
+      height: 185px;
+      border: 2px solid transparent;
+      border-top-color: var(--gold);
+      border-right-color: rgba(212, 175, 55, 0.3);
+      border-radius: 50%;
+      animation: windOrbit 3s linear infinite;
+    }
+
+    .effect-wind::after {
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border: 1px dashed rgba(255, 255, 255, 0.4);
+      border-radius: 50%;
+      animation: windOrbitReverse 6s linear infinite;
+    }
+
+    .effect-wind img {
+      filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.6));
+    }
+
+    @keyframes windOrbit {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes windOrbitReverse {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* FOOTER Y WHATSAPP */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: white;
+      border-radius: 50px;
+      padding: 14px 26px;
+      text-decoration: none;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 1000;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+      transition: transform 0.3s;
+    }
+
+    .whatsapp-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .whatsapp-btn svg { width: 22px; height: 22px; fill: currentColor; }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #050608;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">LUXTIME</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="historia.html">Historia</a></li>
+      <li><a href="catalogo.html" class="active">Catálogo</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    
+    <h2 class="section-title">Colección de Alta Relojería</h2>
+    
+    <section class="catalog-grid">
+      
+      <!-- 1. Patek Philippe Nautilus -->
+      <article class="product-card">
+        <div class="watch-stage effect-water">
+          <div class="ring-pulse"></div>
+          <div class="ring-pulse"></div>
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3PSdaZ6ChXLU_NRtknPVAoy-isfkGOCIhLXIWwSZJYA&s=10" alt="Patek Philippe Nautilus">
+        </div>
+        <span class="brand-tag">Patek Philippe</span>
+        <h3>Nautilus</h3>
+        <p class="product-desc">Considerado por coleccionistas el "santo grial" de los relojes deportivos de lujo.</p>
+        <a href="https://wa.me/573134392828?text=Hola,%20deseo%20consultar%20por%20el%20Patek%20Philippe%20Nautilus" class="btn-detail" target="_blank" rel="noopener noreferrer">Consultar Disponibilidad</a>
+      </article>
+
+      <!-- 2. Rolex Submariner -->
+      <article class="product-card">
+        <div class="watch-stage effect-fire">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYuQ5UxYYpu9fyidJDMcVdEUSrfzbPoH9OWN_6CLHcxw&s=10" alt="Rolex Submariner">
+        </div>
+        <span class="brand-tag">Rolex</span>
+        <h3>Submariner</h3>
+        <p class="product-desc">El reloj de buceo por excelencia y el diseño más imitado de la historia.</p>
+        <a href="https://wa.me/573134392828?text=Hola,%20deseo%20consultar%20por%20el%20Rolex%20Submariner" class="btn-detail" target="_blank" rel="noopener noreferrer">Consultar Disponibilidad</a>
+      </article>
+
+      <!-- 3. Audemars Piguet Royal Oak -->
+      <article class="product-card">
+        <div class="watch-stage effect-wind">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHHK7N6qk_ZfkyUjp2wMg5a5pinDOID_XFwC6T4Ghmig&s=10" alt="Audemars Piguet Royal Oak">
+        </div>
+        <span class="brand-tag">Audemars Piguet</span>
+        <h3>Royal Oak</h3>
+        <p class="product-desc">Revolucionó el mercado al introducir el concepto del reloj deportivo de lujo en acero.</p>
+        <a href="https://wa.me/573134392828?text=Hola,%20deseo%20consultar%20por%20el%20Royal%20Oak" class="btn-detail" target="_blank" rel="noopener noreferrer">Consultar Disponibilidad</a>
+      </article>
+
+      <!-- 4. Vacheron Constantin Overseas -->
+      <article class="product-card">
+        <div class="watch-stage effect-water">
+          <div class="ring-pulse"></div>
+          <div class="ring-pulse"></div>
+          <img src="https://watchesbysjx.com/wp-content/uploads/2026/04/Vacheron-Constantin-Overseas-Self-Winding-Ultra-Thin-hands.jpg" alt="Vacheron Constantin Overseas">
+        </div>
+        <span class="brand-tag">Vacheron Constantin</span>
+        <h3>Overseas</h3>
+        <p class="product-desc">Representa la cúspide de la elegancia técnica de la casa relojera continua más antigua.</p>
+        <a href="https://wa.me/573134392828?text=Hola,%20deseo%20consultar%20por%20el%20Vacheron%20Constantin%20Overseas" class="btn-detail" target="_blank" rel="noopener noreferrer">Consultar Disponibilidad</a>
+      </article>
+
+      <!-- 5. Richard Mille -->
+      <article class="product-card">
+        <div class="watch-stage effect-fire">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSi5ava79pOYJScInUYrcFUddbHQBJdm8_py09xHQKPXg&s=10" alt="Richard Mille">
+        </div>
+        <span class="brand-tag">Richard Mille</span>
+        <h3>RM Tourbillon</h3>
+        <p class="product-desc">El epítome del lujo moderno y la tecnología de vanguardia para la muñeca.</p>
+        <a href="https://wa.me/573134392828?text=Hola,%20deseo%20consultar%20por%20el%20Richard%20Mille" class="btn-detail" target="_blank" rel="noopener noreferrer">Consultar Disponibilidad</a>
+      </article>
+
+      <!-- 6. Omega Speedmaster -->
+      <article class="product-card">
+        <div class="watch-stage effect-wind">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRfiRvmu4o85pVCX2DZbAhDNHJ3gKV2wEFHtkHrwsYGA&s=10" alt="Omega Speedmaster Moonwatch">
+        </div>
+        <span class="brand-tag">Omega</span>
+        <h3>Speedmaster Moonwatch</h3>
+        <p class="product-desc">Famoso por ser el cronógrafo oficial utilizado por los astronautas de la NASA en la Luna.</p>
+        <a href="https://wa.me/573134392828?text=Hola,%20deseo%20consultar%20por%20el%20Omega%20Speedmaster" class="btn-detail" target="_blank" rel="noopener noreferrer">Consultar Disponibilidad</a>
+      </article>
+
+      <!-- 7. Rolex Daytona -->
+      <article class="product-card">
+        <div class="watch-stage effect-fire">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT585O22NrsZXjbDjuKTvKKlPNASS2QsAzuluFYmg-QRQ&s" alt="Rolex Daytona">
+        </div>
+        <span class="brand-tag">Rolex</span>
+        <h3>Daytona</h3>
+        <p class="product-desc">El cronógrafo de carreras más codiciado del planeta, famoso por su valor de inversión.</p>
+        <a href="https://wa.me/573134392828?text=Hola,%20deseo%20consultar%20por%20el%20Rolex%20Daytona" class="btn-detail" target="_blank" rel="noopener noreferrer">Consultar Disponibilidad</a>
+      </article>
+
+      <!-- 8. Patek Philippe Aquanaut -->
+      <article class="product-card">
+        <div class="watch-stage effect-water">
+          <div class="ring-pulse"></div>
+          <div class="ring-pulse"></div>
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvA_HfQ-TD_xNtpdiwtOQTtOIgiKAMUEL1oTcBXNWFdg&s=10" alt="Patek Philippe Aquanaut">
+        </div>
+        <span class="brand-tag">Patek Philippe</span>
+        <h3>Aquanaut</h3>
+        <p class="product-desc">Alternativa joven y moderna al Nautilus, destaca por su correa ultra resistente.</p>
+        <a href="https://wa.me/573134392828?text=Hola,%20deseo%20consultar%20por%20el%20Patek%20Philippe%20Aquanaut" class="btn-detail" target="_blank" rel="noopener noreferrer">Consultar Disponibilidad</a>
+      </article>
+
+      <!-- 9. Jacob & Co -->
+      <article class="product-card">
+        <div class="watch-stage effect-wind">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRS3K32ln2pMIy1NChDJ64zlWQ4xUCk1zc6HixvsEqmNEYXX4IfGX5HcVCo&s=10" alt="Jacob & Co Astronomia">
+        </div>
+        <span class="brand-tag">Jacob & Co</span>
+        <h3>Astronomia Tourbillon</h3>
+        <p class="product-desc">Obra maestra de la alta complejidad mecánica y diseño tridimensional espectacular.</p>
+        <a href="https://wa.me/573134392828?text=Hola,%20deseo%20consultar%20por%20el%20Jacob%20and%20Co" class="btn-detail" target="_blank" rel="noopener noreferrer">Consultar Disponibilidad</a>
+      </article>
+
+      <!-- 10. Jaeger-LeCoultre Reverso -->
+      <article class="product-card">
+        <div class="watch-stage effect-fire">
+          <img src="https://monochrome-watches.com/wp-content/uploads/2023/03/Jaeger-LeCoultre-Reverso-Tribute-Duoface-Tourbillon-Pink-Gold-2023-2.jpg" alt="Jaeger-LeCoultre Reverso">
+        </div>
+        <span class="brand-tag">Jaeger-LeCoultre</span>
+        <h3>Reverso Tribute</h3>
+        <p class="product-desc">Creado en 1931 para jugadores de polo, con caja reversible para proteger su cristal.</p>
+        <a href="https://wa.me/573134392828?text=Hola,%20deseo%20consultar%20por%20el%20Jaeger-LeCoultre%20Reverso" class="btn-detail" target="_blank" rel="noopener noreferrer">Consultar Disponibilidad</a>
+      </article>
+
+      <!-- 11. Luxury Collection Piece -->
+      <article class="product-card">
+        <div class="watch-stage effect-water">
+          <div class="ring-pulse"></div>
+          <div class="ring-pulse"></div>
+          <img src="https://omijewelry.com/cdn/shop/files/0E8A2660_1258ab0b-8dc2-41bb-a77e-8ac82f247fc0.jpg?v=1726510197" alt="Reloj Exclusivo Gold">
+        </div>
+        <span class="brand-tag">High Jewelry</span>
+        <h3>Gold Special Edition</h3>
+        <p class="product-desc">Pieza exclusiva engastada con materiales preciosos para coleccionistas exigentes.</p>
+        <a href="https://wa.me/573134392828?text=Hola,%20deseo%20consultar%20por%20el%20Gold%20Special%20Edition" class="btn-detail" target="_blank" rel="noopener noreferrer">Consultar Disponibilidad</a>
+      </article>
+
+      <!-- 12. A. Lange & Söhne Lange 1 -->
+      <article class="product-card">
+        <div class="watch-stage effect-wind">
+          <img src="https://hodinkee.imgix.net/uploads/images/91d9f6ca-c6a0-4f8d-a703-ec298dd13c1c/lange-1-perpetual-qp.jpg?ixlib=rails-1.1.0&fm=jpg&q=55&auto=format&usm=12" alt="A. Lange & Söhne Lange 1">
+        </div>
+        <span class="brand-tag">A. Lange & Söhne</span>
+        <h3>Lange 1 Perpetual</h3>
+        <p class="product-desc">La obra maestra alemana, reconocible por su esfera descentrada y gran ventana de fecha.</p>
+        <a href="https://wa.me/573134392828?text=Hola,%20deseo%20consultar%20por%20el%20Lange%201" class="btn-detail" target="_blank" rel="noopener noreferrer">Consultar Disponibilidad</a>
+      </article>
+
+      <!-- 13. IWC Schaffhausen -->
+      <article class="product-card">
+        <div class="watch-stage effect-fire">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2fCkJ-H-5BvBWHugrgoHiSS9Ih5ZnXckBFjZrcR-ujw&s=10" alt="IWC Big Pilot">
+        </div>
+        <span class="brand-tag">IWC Schaffhausen</span>
+        <h3>Big Pilot</h3>
+        <p class="product-desc">El diseño definitivo de aviación, de legibilidad impecable y corona en forma de diamante.</p>
+        <a href="https://wa.me/573134392828?text=Hola,%20deseo%20consultar%20por%20el%20IWC%20Big%20Pilot" class="btn-detail" target="_blank" rel="noopener noreferrer">Consultar Disponibilidad</a>
+      </article>
+
+      <!-- 14. Cartier Santos -->
+      <article class="product-card">
+        <div class="watch-stage effect-water">
+          <div class="ring-pulse"></div>
+          <div class="ring-pulse"></div>
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ3RKUDFqKmRckAep8Su3yDMlPB-ugjUkeHGyM_cJhc6A&s=10" alt="Cartier Santos">
+        </div>
+        <span class="brand-tag">Cartier</span>
+        <h3>Santos de Cartier</h3>
+        <p class="product-desc">Elegancia histórica y atemporal, considerado el primer reloj de pulsera moderno.</p>
+        <a href="https://wa.me/573134392828?text=Hola,%20deseo%20consultar%20por%20el%20Cartier%20Santos" class="btn-detail" target="_blank" rel="noopener noreferrer">Consultar Disponibilidad</a>
+      </article>
+
+    </section>
+
+  </main>
+
+  <a href="https://wa.me/573134392828?text=Hola,%20deseo%20información%20sobre%20los%20relojes" class="whatsapp-btn" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 448 512"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+    Atención al cliente
+  </a>
+
+  <footer>
+    <p>&copy; 2026 LUXTIME. Todos los derechos reservados.</p>
+  </footer>
+
+</body>
+</html>
