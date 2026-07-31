@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finalizar Compra VIP - LuxTime</title>
+  <style>
+    /* ==========================================================================
+       1. VARIABLES Y RESET DE ESTILOS
+       ========================================================================== */
+    :root {
+      --bg-dark: #0a0b0e;
+      --bg-card: #12151c;
+      --bg-surface: #1a1e28;
+      --text-main: #f0f4f8;
+      --text-sub: #94a3b8;
+      --primary: #d4af37;
+      --primary-hover: #f3ce5a;
+      --border-color: #2a2f3d;
+      --success: #10b981;
+      --transition-speed: 0.3s;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       2. HEADER Y NAVEGACIÓN
+       ========================================================================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(10, 11, 14, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+    
+    .logo span { color: var(--primary); }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-sub);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color var(--transition-speed);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* ==========================================================================
+       3. CONTENEDOR CHECKOUT (GRID 2 COLUMNAS)
+       ========================================================================== */
+    .checkout-container {
+      max-width: 1100px;
+      margin: 2.5rem auto;
+      padding: 0 1.5rem;
+      width: 100%;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 850px) {
+      .checkout-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .checkout-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 0.8rem;
+    }
+
+    /* ==========================================================================
+       4. FORMULARIO Y CAMPOS
+       ========================================================================== */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .form-group.full-width {
+      grid-column: span 2;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-group.full-width {
+        grid-column: span 1;
+      }
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    .form-control {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color var(--transition-speed);
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+    }
+
+    .form-control:valid:not(:placeholder-shown) {
+      border-color: var(--success);
+    }
+
+    select.form-control {
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d4af37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 1rem;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       5. SELECCIÓN DE MÉTODOS DE PAGO (OPCIONES CON RADIO BUTTONS)
+       ========================================================================== */
+    .payment-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .payment-option {
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      border-radius: 8px;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+      transition: border-color var(--transition-speed);
+    }
+
+    .payment-option:hover {
+      border-color: var(--primary);
+    }
+
+    .payment-option input[type="radio"] {
+      accent-color: var(--primary);
+      width: 18px;
+      height: 18px;
+    }
+
+    .payment-option-info strong {
+      display: block;
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    .payment-option-info span {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+    }
+
+    /* ==========================================================================
+       6. RESUMEN DE LA COMPRA
+       ========================================================================== */
+    .order-item {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .order-item-img {
+      width: 65px;
+      height: 65px;
+      background: var(--bg-surface);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      border: 1px solid var(--border-color);
+    }
+
+    .order-item-details {
+      flex: 1;
+    }
+
+    .order-item-details h4 {
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .order-item-details p {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+    }
+
+    .order-price {
+      font-weight: bold;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .summary-totals {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .summary-row.total {
+      border-top: 1px solid var(--border-color);
+      padding-top: 0.8rem;
+      margin-top: 0.5rem;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: var(--text-main);
+    }
+
+    .summary-row.total span:last-child {
+      color: var(--primary);
+    }
+
+    .checkout-submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary), #a68420);
+      color: #000;
+      border: none;
+      padding: 1rem;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 1.05rem;
+      cursor: pointer;
+      margin-top: 1.5rem;
+      transition: transform 0.2s, filter 0.2s;
+    }
+
+    .checkout-submit-btn:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+    }
+
+    .security-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+    }
+
+    /* ==========================================================================
+       7. MODAL DE PEDIDO CONFIRMADO (PURE CSS :target)
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(6px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-speed);
+    }
+
+    .modal-overlay:target {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--primary);
+      border-radius: 12px;
+      padding: 2.5rem;
+      max-width: 480px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-box h2 {
+      color: var(--primary);
+      margin-bottom: 0.8rem;
+    }
+
+    .modal-box p {
+      color: var(--text-sub);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-close-modal {
+      background: var(--primary);
+      color: #000;
+      padding: 0.7rem 1.8rem;
+      font-weight: bold;
+      border-radius: 6px;
+      text-decoration: none;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <a href="index.html" class="logo">LUXTIME<span>.</span></a>
+    
+    <nav class="nav-links">
+      <a href="index.html">Inicio</a>
+      <a href="historia.html">Historia</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+  </header>
+
+  <main class="checkout-container">
+
+    <!-- COLUMNA IZQUIERDA: DATOS DE ENVÍO Y PAGO -->
+    <div class="checkout-card">
+      
+      <!-- REEMPLAZAR TU_FORM_ID POR TU CÓDIGO DE FORMSPREE -->
+      <form action="https://formspree.io/f/TU_FORM_ID" method="POST">
+        <input type="hidden" name="_subject" value="Nuevo Pedido Confirmado - LuxTime">
+
+        <h2 class="section-title">📍 Datos de Envío</h2>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="nombre">Nombre *</label>
+            <input type="text" id="nombre" name="Nombre" class="form-control" placeholder="Carlos" required>
+          </div>
+
+          <div class="form-group">
+            <label for="apellido">Apellido *</label>
+            <input type="text" id="apellido" name="Apellido" class="form-control" placeholder="Mendoza" required>
+          </div>
+
+          <div class="form-group">
+            <label for="telefono">Celular / WhatsApp *</label>
+            <input type="tel" id="telefono" name="Telefono" class="form-control" placeholder="313 000 0000" pattern="[0-9\s]{10,13}" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Correo Electrónico *</label>
+            <input type="email" id="email" name="Correo" class="form-control" placeholder="tu@email.com" required>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="departamento">Departamento / Ciudad *</label>
+            <select id="departamento" name="Ubicacion" class="form-control" required>
+              <option value="" disabled selected>Selecciona tu ciudad...</option>
+              <option value="San Gil, Santander">San Gil, Santander (Recogida / Domicilio local)</option>
+              <option value="Bucaramanga, Santander">Bucaramanga, Santander</option>
+              <option value="Bogotá D.C.">Bogotá D.C.</option>
+              <option value="Medellín, Antioquia">Medellín, Antioquia</option>
+              <option value="Cali, Valle del Cauca">Cali, Valle del Cauca</option>
+              <option value="Otra Ciudad">Otra Ciudad (Envío Nacional)</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="direccion">Dirección Exacta o Punto de Entrega *</label>
+            <input type="text" id="direccion" name="Direccion" class="form-control" placeholder="Ej. Calle 10 # 12-34 o CC El Puente San Gil" required>
+          </div>
+        </div>
+
+        <h2 class="section-title" style="margin-top: 1.5rem;">💳 Método de Pago</h2>
+
+        <div class="payment-options">
+          <label class="payment-option">
+            <input type="radio" name="Metodo_Pago" value="Transferencia Bancaria / Nequi / Daviplata" checked>
+            <div class="payment-option-info">
+              <strong>Transferencia Directa (Nequi / Daviplata / Bancolombia)</strong>
+              <span>Recibe datos de cuenta al confirmar. 5% de descuento adicional.</span>
+            </div>
+          </label>
+
+          <label class="payment-option">
+            <input type="radio" name="Metodo_Pago" value="Entrega Personal / Showroom San Gil">
+            <div class="payment-option-info">
+              <strong>Pago Presencial / Contra Entrega</strong>
+              <span>En nuestro Showroom (CC El Puente, San Gil) o domicilio local.</span>
+            </div>
+          </label>
+
+          <label class="payment-option">
+            <input type="radio" name="Metodo_Pago" value="Tarjeta de Credito / PSE">
+            <div class="payment-option-info">
+              <strong>Tarjeta de Crédito / PSE</strong>
+              <span>Un asesor enviará el link de pago seguro por WhatsApp.</span>
+            </div>
+          </label>
+        </div>
+
+        <button type="submit" class="checkout-submit-btn">
+          🔒 Confirmar Pedido VIP
+        </button>
+
+        <div class="security-badge">
+          <span>🛡️ Garantía de Autenticidad LuxTime | Envío Asegurado</span>
+        </div>
+      </form>
+
+    </div>
+
+    <!-- COLUMNA DERECHA: RESUMEN DE LA COMPRA -->
+    <div class="checkout-card" style="height: fit-content;">
+      <h2 class="section-title">🛍️ Resumen del Pedido</h2>
+
+      <div class="order-item">
+        <div class="order-item-img">⌚</div>
+        <div class="order-item-details">
+          <h4>Rolex Submariner Date</h4>
+          <p>Oyster, 41 mm, Acero Oystersteel</p>
+          <p><strong>Cant:</strong> 1</p>
+        </div>
+        <div class="order-price">$58.500.000</div>
+      </div>
+
+      <div class="summary-totals">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span>$58.500.000 COP</span>
+        </div>
+        <div class="summary-row">
+          <span>Envío Blindado</span>
+          <span style="color: var(--success);">GRATIS</span>
+        </div>
+        <div class="summary-row">
+          <span>Certificado de Garantía</span>
+          <span style="color: var(--success);">Incluido</span>
+        </div>
+
+        <div class="summary-row total">
+          <span>Total a Pagar</span>
+          <span>$58.500.000 COP</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MODAL DE CONFIRMACIÓN -->
+  <div id="confirmacion" class="modal-overlay">
+    <div class="modal-box">
+      <span style="font-size: 3rem; display: block; margin-bottom: 1rem;">👑</span>
+      <h2>¡Pedido Registrado!</h2>
+      <p>Un asesor VIP de LuxTime revisará los datos de entrega y te contactará para formalizar el despacho.</p>
+      <a href="index.html" class="btn-close-modal">Volver al Inicio</a>
+    </div>
+  </div>
+
+</body>
+</html>

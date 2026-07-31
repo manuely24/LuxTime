@@ -3,13 +3,342 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LUXTIME | Historia</title>
-  <!-- Enlace corregido a style.css -->
-  <link rel="stylesheet" href="style.css">
+  <title>LuxTime | Nuestra Historia</title>
+  <style>
+    /* ===================================================
+       ESTILOS GLOBALES Y VARIABLES
+       =================================================== */
+    :root {
+      --gold: #d4af37;
+      --gold-bright: #fff0a6;
+      --bg-dark: #090a0f;
+      --card-bg: #14161e;
+      --text-muted: #8e95a5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* NAVEGACIÓN STICKY */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 5%;
+      background: rgba(9, 10, 15, 0.9);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      backdrop-filter: blur(15px);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 4px;
+      text-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold);
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    main {
+      flex: 1;
+      padding: 50px 5%;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .section-container {
+      margin-bottom: 60px;
+    }
+
+    .hero-history {
+      text-align: center;
+    }
+
+    .title-gradient {
+      color: var(--gold);
+      font-size: 2.2rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 15px;
+      text-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+    }
+
+    .lead-text {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 750px;
+      margin: 0 auto 40px auto;
+      line-height: 1.6;
+    }
+
+    /* TARJETAS DE FILOSOFÍA (MISIÓN, VISIÓN, VALORES) */
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .philosophy-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 15px;
+      padding: 30px 20px;
+      text-align: center;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .philosophy-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+    }
+
+    .philosophy-card h3 {
+      color: var(--gold);
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+
+    .philosophy-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    /* ===================================================
+       LÍNEA DE TIEMPO INTERACTIVA (0 JS - CSS PURO)
+       =================================================== */
+    .section-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 5px;
+    }
+
+    .timeline-wrapper input[type="radio"] {
+      display: none; /* Ocultamos los radio buttons */
+    }
+
+    .timeline-nav {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 35px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      padding: 10px 25px;
+      background: var(--card-bg);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: #fff;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Cambio de estilo del botón según el radio seleccionado */
+    #year-2015:checked ~ .timeline-nav label[for="year-2015"],
+    #year-2018:checked ~ .timeline-nav label[for="year-2018"],
+    #year-2021:checked ~ .timeline-nav label[for="year-2021"],
+    #year-2024:checked ~ .timeline-nav label[for="year-2024"] {
+      background: linear-gradient(135deg, #d4af37, #aa820a);
+      color: #000;
+      border-color: var(--gold);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+    }
+
+    /* Ocultar todas las tarjetas de eventos por defecto */
+    .event-card {
+      display: none;
+      background: var(--card-bg);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 15px;
+      padding: 35px 25px;
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .event-tag {
+      display: inline-block;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
+
+    .event-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .event-card p {
+      color: var(--text-muted);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    /* Mostrar la tarjeta correspondiente al radio activo */
+    #year-2015:checked ~ .timeline-display .card-2015,
+    #year-2018:checked ~ .timeline-display .card-2018,
+    #year-2021:checked ~ .timeline-display .card-2021,
+    #year-2024:checked ~ .timeline-display .card-2024 {
+      display: block;
+      animation: fadeIn 0.4s ease-in-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===================================================
+       ESTADÍSTICAS Y TESTIMONIO
+       =================================================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    .stat-box {
+      background: var(--card-bg);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 15px;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .stat-number {
+      display: block;
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .testimonial-box {
+      background: linear-gradient(145deg, #181a24, #0e1017);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 30px;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .testimonial-box blockquote {
+      font-style: italic;
+      color: #e0e0e0;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+
+    .testimonial-box cite {
+      color: var(--gold);
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-style: normal;
+    }
+
+    /* FOOTER FLEXBOX */
+    footer {
+      background: #050608;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      padding: 25px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
 </head>
 <body>
 
-  <!-- NAVEGACIÓN -->
+  <!-- Navegación Sticky -->
   <nav>
     <a href="index.html" class="logo">LUXTIME</a>
     <ul class="nav-links">
@@ -20,53 +349,117 @@
     </ul>
   </nav>
 
-  <!-- CONTENIDO PRINCIPAL -->
   <main>
-    <section class="section-header">
-      <h2>Nuestro Legado</h2>
-      <p>Tradición, precisión e innovación en la alta relojería</p>
+    <!-- 1. Contexto, Origen e Identidad -->
+    <section class="section-container hero-history">
+      <h1 class="title-gradient">Nuestra Historia y Origen</h1>
+      <p class="lead-text">
+        Desde nuestros inicios en el taller artesanal hasta convertirnos en un referente global, 
+        LuxTime ha mantenido un estándar de precisión inquebrantable e innovación constante.
+      </p>
+
+      <div class="philosophy-grid">
+        <article class="philosophy-card">
+          <h3>Misión</h3>
+          <p>Diseñar e integrar soluciones mecánicas de alta precisión que trasciendan generaciones.</p>
+        </article>
+        <article class="philosophy-card">
+          <h3>Visión</h3>
+          <p>Liderar el mercado internacional combinando técnicas artesanales con materiales aeroespaciales.</p>
+        </article>
+        <article class="philosophy-card">
+          <h3>Valores</h3>
+          <p>Excelencia técnica, transparencia visual, sostenibilidad y pasión por el detalle.</p>
+        </article>
+      </div>
     </section>
 
-    <section style="max-width: 1000px; margin: 0 auto;">
-      <div style="background: var(--card-bg); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 15px; padding: 35px; margin-bottom: 40px; line-height: 1.8; color: var(--text-muted);">
-        <p style="margin-bottom: 15px;">Fundada bajo los estándares de la más alta relojería, <strong>LUXTIME</strong> representa la fusión perfecta entre la ingeniería de precisión y la elegancia atemporal.</p>
-        <p>Cada pieza es ensamblada a mano por maestros relojeros, utilizando materiales de primera calidad como titanio de grado aeroespacial, cristal de zafiro irrayable y acabados en oro de 18 quilates.</p>
+    <!-- 2. Línea de Tiempo Interactiva -->
+    <section class="section-container">
+      <div class="section-header">
+        <h2 class="title-gradient">Línea del Tiempo Corporativa</h2>
+        <p class="section-desc">Haz clic en cada año para explorar los hitos clave de nuestro crecimiento:</p>
       </div>
 
-      <!-- PILARES DE LA MARCA -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px;">
-        <div class="product-card" style="text-align: left; align-items: flex-start;">
-          <h3 style="color: var(--gold); margin-bottom: 10px;">Origen e Innovación</h3>
-          <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Nacida con la visión de desafiar los límites del diseño convencional, nuestra marca combina procesos mecánicos tradicionales con acabados de vanguardia.</p>
+      <div class="timeline-wrapper">
+        <!-- Radio Buttons Ocultos por CSS -->
+        <input type="radio" id="year-2015" name="timeline" checked>
+        <input type="radio" id="year-2018" name="timeline">
+        <input type="radio" id="year-2021" name="timeline">
+        <input type="radio" id="year-2024" name="timeline">
+
+        <!-- Botones Visuales -->
+        <div class="timeline-nav">
+          <label for="year-2015" class="nav-btn">2015</label>
+          <label for="year-2018" class="nav-btn">2018</label>
+          <label for="year-2021" class="nav-btn">2021</label>
+          <label for="year-2024" class="nav-btn">2024</label>
         </div>
-        <div class="product-card" style="text-align: left; align-items: flex-start;">
-          <h3 style="color: var(--gold); margin-bottom: 10px;">Artesanía Maestra</h3>
-          <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">El ensamblaje de cada mecanismo requiere cientos de horas de trabajo detallado para garantizar tolerancias de nivel cronométrico.</p>
+
+        <!-- Tarjetas de Eventos -->
+        <div class="timeline-display">
+          <article class="event-card card-2015">
+            <span class="event-tag">Origen</span>
+            <h3>2015: Fundación y Primer Taller</h3>
+            <p>Apertura de la primera sede corporativa. Ensamblado del primer prototipo mecánico con tolerancias de precisión microscópica.</p>
+          </article>
+
+          <article class="event-card card-2018">
+            <span class="event-tag">Expansión</span>
+            <h3>2018: Apertura de Sedes e Innovación</h3>
+            <p>Expansión a 5 nuevos mercados internacionales y desarrollo de piezas en titanio de grado aeroespacial.</p>
+          </article>
+
+          <article class="event-card card-2021">
+            <span class="event-tag">Reconocimiento</span>
+            <h3>2021: Certificaciones y Alianzas</h3>
+            <p>Obtención de la certificación internacional de precisión ISO y alianzas estratégicas con distribuidores globales.</p>
+          </article>
+
+          <article class="event-card card-2024">
+            <span class="event-tag">Futuro</span>
+            <h3>2024: Sostenibilidad e Innovación Tecnológica</h3>
+            <p>Implementación de procesos 100% sostenibles en fábrica y desarrollo de la suite digital de personalización.</p>
+          </article>
         </div>
-        <div class="product-card" style="text-align: left; align-items: flex-start;">
-          <h3 style="color: var(--gold); margin-bottom: 10px;">Compromiso de Excelencia</h3>
-          <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">Atendemos a coleccionistas y entusiastas exigentes, ofreciendo piezas únicas respaldadas por rigurosos controles de calidad.</p>
+      </div>
+    </section>
+
+    <!-- 3. Estadísticas e Impacto -->
+    <section class="section-container">
+      <div class="section-header">
+        <h2 class="title-gradient">Reconocimientos e Impacto</h2>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-number">+15</span>
+          <span class="stat-label">Sedes en el mundo</span>
         </div>
+        <div class="stat-box">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">Materiales certificados</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number">4</span>
+          <span class="stat-label">Premios de Diseño Industrial</span>
+        </div>
+      </div>
+
+      <div class="testimonial-box">
+        <blockquote>
+          "Trabajar en el desarrollo técnico de LuxTime durante la última década ha sido un viaje de innovación constante sin perder la esencia artesanal."
+        </blockquote>
+        <cite>— Joel Carreño, Maestro Relojero Senior</cite>
       </div>
     </section>
   </main>
 
-  <!-- BOTÓN FLOTANTE WHATSAPP -->
-  <a href="https://wa.me/573134392828?text=Hola,%20quisiera%20saber%20más%20de%20LUXTIME" class="whatsapp-btn" target="_blank" rel="noopener noreferrer">
-    <svg viewBox="0 0 448 512" style="width: 20px; height: 20px; fill: currentColor;"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
-    Atención al cliente
-  </a>
-
-  <!-- FOOTER -->
+  <!-- Footer Flexbox -->
   <footer>
-    <div class="logo">LUXTIME</div>
-    <div class="footer-links">
-      <a href="index.html">Inicio</a>
-      <a href="historia.html">Historia</a>
-      <a href="catalogo.html">Catálogo</a>
-      <a href="contacto.html">Contacto</a>
-    </div>
-    <p>&copy; 2026 LuxTime. Todos los derechos reservados.</p>
+    <div class="footer-item">LUXTIME</div>
+    <div class="footer-item">&copy; 2026 LUXTIME. Todos los derechos reservados.</div>
+    <div class="footer-item">contacto@luxtime.com</div>
   </footer>
 
 </body>
